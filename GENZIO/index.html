@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenZio - Platform Kreatif Anak Muda</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" id="app-nav">
+        <div class="logo-container">
+            <div class="logo-text">
+                <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+                <span class="logo-word">GenZio</span>
+            </div>
+        </div>
+        <div class="search-bar">
+            <i class="fa-solid fa-search"></i>
+            <input id="search-input" type="text" placeholder="Cari artikel, topik, atau kreator...">
+        </div>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn-icon" title="Ganti Tema">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="create-btn" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Buat Artikel
+            </button>
+            <div class="profile-menu" id="profile-btn">
+                <img id="nav-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Profile" class="avatar">
+            </div>
+        </div>
+    </nav>
+    <div class="ad-slot ad-banner" id="ad-top"></div>
+
+    <div class="container" id="app-container">
+        <!-- Sidebar Left -->
+        <aside class="sidebar-left">
+            <div class="menu-card">
+                <ul class="menu-list">
+                    <li id="menu-home" class="active"><i class="fa-solid fa-house"></i> Beranda</li>
+                    <li id="menu-trending"><i class="fa-solid fa-fire"></i> Trending</li>
+                    <li id="menu-explore"><i class="fa-solid fa-compass"></i> Jelajahi</li>
+                    <li id="menu-saved"><i class="fa-solid fa-bookmark"></i> Disimpan</li>
+                </ul>
+            </div>
+            
+            <div class="user-stats-card">
+                <div class="stat-item">
+                    <h3 id="followers-count">0</h3>
+                    <p>Pengikut</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="following-count">0</h3>
+                    <p>Mengikuti</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Feed -->
+        <main class="feed">
+            <div class="stories-container">
+                <!-- Stories placeholder -->
+                <div class="story add-story">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <div class="story" style="background-image: url('https://source.unsplash.com/random/100x150?party')">
+                    <span>Musik</span>
+                </div>
+                <div class="story" style="background-image: url('https://source.unsplash.com/random/100x150?tech')">
+                    <span>Tech</span>
+                </div>
+                <div class="story" style="background-image: url('https://source.unsplash.com/random/100x150?art')">
+                    <span>Seni</span>
+                </div>
+            </div>
+            <div class="ad-slot ad-inline" id="ad-feed-1"></div>
+
+            <div id="articles-container">
+                <!-- Articles will be injected here by JS -->
+            </div>
+        </main>
+
+        <!-- Sidebar Right -->
+        <aside class="sidebar-right">
+            <div class="ad-slot ad-rectangle" id="ad-right-1"></div>
+            <div class="trending-card">
+                <h3>🔥 Topik Hangat</h3>
+                <div class="tags">
+                    <span class="tag">#GenZLife</span>
+                    <span class="tag">#Teknologi</span>
+                    <span class="tag">#KesehatanMental</span>
+                    <span class="tag">#MusikIndo</span>
+                    <span class="tag">#OutfitCheck</span>
+                </div>
+            </div>
+
+            <div class="suggested-users">
+                <h3>Kreator Keren</h3>
+                <div class="user-item">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Annie" alt="User">
+                    <div class="user-info">
+                        <h4>Anya Geraldine</h4>
+                        <button class="btn-sm btn-follow" onclick="toggleFollow(this)">Ikuti</button>
+                    </div>
+                </div>
+                <div class="user-item">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" alt="User">
+                    <div class="user-info">
+                        <h4>Budi Gaming</h4>
+                        <button class="btn-sm btn-follow" onclick="toggleFollow(this)">Ikuti</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Create Article Modal -->
+    <div id="create-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tulis Artikel Baru</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="post-title" placeholder="Judul yang menarik...">
+                <div class="file-upload-wrapper">
+                    <label for="post-image" class="file-upload-label">
+                        <i class="fa-solid fa-image"></i> Tambahkan Cover Gambar
+                    </label>
+                    <input type="file" id="post-image" accept="image/*">
+                    <div id="image-preview" class="hidden"></div>
+                </div>
+                <textarea id="post-content" placeholder="Apa yang sedang kamu pikirkan? Ceritakan di sini..."></textarea>
+                <div class="post-options">
+                    <input type="text" id="post-tags" placeholder="Tags (pisahkan dengan koma)">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="submit-post" class="btn-primary">Posting Artikel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="script.js"></script>
+</body>
+</html>
